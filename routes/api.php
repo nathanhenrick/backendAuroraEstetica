@@ -5,6 +5,7 @@ use App\Http\Controllers\CategoriaBlogController;
 use App\Http\Controllers\CategoriaGaleriaController;
 use App\Http\Controllers\EmpresaController;
 use App\Http\Controllers\FotoGaleriaController;
+use App\Http\Controllers\IntegracaoController;
 use App\Http\Controllers\PerguntaController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ResumoController;
@@ -24,6 +25,8 @@ Route::prefix('v1')->group(function () {
         Route::get('/textos', [SiteController::class, 'textos']);
         Route::get('/posts', [SiteController::class, 'posts']);
         Route::get('/posts/{slug}', [SiteController::class, 'post']);
+        Route::get('/avaliacoes-google', [IntegracaoController::class, 'avaliacoes']);
+        Route::get('/instagram', [IntegracaoController::class, 'instagram']);
     });
 
     Route::post('/auth/login', [AuthController::class, 'login'])->middleware('throttle:login');
@@ -34,6 +37,8 @@ Route::prefix('v1')->group(function () {
 
         Route::prefix('admin')->group(function () {
             Route::get('/resumo', ResumoController::class);
+            Route::get('/integracoes', [IntegracaoController::class, 'show']);
+            Route::put('/integracoes', [IntegracaoController::class, 'update']);
             Route::get('/empresa', [EmpresaController::class, 'show']);
             Route::put('/empresa', [EmpresaController::class, 'update']);
             Route::get('/textos', [TextoSiteController::class, 'show']);
