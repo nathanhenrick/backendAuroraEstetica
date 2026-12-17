@@ -27,7 +27,7 @@ class TextoSiteTest extends TestCase
     {
         $atual = $this->getJson('/api/v1/textos')->json('data');
 
-        return [...collect($atual)->except(['hero_foto_url', 'quem_somos_foto_url'])->all(), ...$trocas];
+        return [...collect($atual)->reject(fn ($valor, $campo) => str_ends_with($campo, '_url'))->all(), ...$trocas];
     }
 
     public function test_site_le_os_textos_sem_login(): void
@@ -87,6 +87,23 @@ class TextoSiteTest extends TestCase
         $this->getJson('/api/v1/textos')
             ->assertJsonPath('data.sobre_h1', 'Arte <em>e cuidado</em>')
             ->assertJsonPath('data.quem_somos', '<p>Texto <strong>forte</strong></p>');
+    }
+
+    public function test_admin_envia_as_fotos_que_eram_fixas_no_site(): void
+    {
+        $envio = $this->envio([
+            'venha_foto' => UploadedFile::fake()->image('venha.jpg', 800, 600),
+            'instagram_foto_3' => UploadedFile::fake()->image('ig.jpg', 800, 1000),
+            '_method' => 'PUT',
+        ]);
+        Sanctum::actingAs(User::factory()->create());
+
+        $this->post('/api/v1/admin/textos', $envio, ['Accept' => 'application/json'])->assertOk();
+
+        $dados = $this->getJson('/api/v1/textos')->json('data');
+        $this->assertNotNull($dados['venha_foto_url']);
+        $this->assertNotNull($dados['instagram_foto_3_url']);
+        $this->assertNull($dados['sobre_foto_url']);
     }
 
     public function test_passo_a_passo_aceita_no_maximo_quatro(): void

@@ -10,7 +10,10 @@ use Illuminate\Support\Arr;
 
 class TextoSiteController extends Controller
 {
-    private const FOTOS = ['hero_foto', 'quem_somos_foto'];
+    private const FOTOS = [
+        'hero_foto', 'quem_somos_foto', 'atendimento_foto', 'venha_foto', 'sobre_foto',
+        'instagram_foto_1', 'instagram_foto_2', 'instagram_foto_3', 'instagram_foto_4', 'instagram_foto_5',
+    ];
 
     public function __construct(private readonly ImagemService $imagens) {}
 

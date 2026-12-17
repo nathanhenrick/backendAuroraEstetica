@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Services\ImagemService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Storage;
@@ -14,6 +15,14 @@ class TextoSiteResource extends JsonResource
             'hero_titulo' => $this->hero_titulo,
             'hero_texto' => $this->hero_texto,
             'hero_foto_url' => $this->url($this->hero_foto),
+            'atendimento_foto_url' => $this->url($this->atendimento_foto),
+            'venha_foto_url' => $this->url($this->venha_foto),
+            'sobre_foto_url' => $this->url($this->sobre_foto),
+            'instagram_foto_1_url' => $this->url($this->instagram_foto_1),
+            'instagram_foto_2_url' => $this->url($this->instagram_foto_2),
+            'instagram_foto_3_url' => $this->url($this->instagram_foto_3),
+            'instagram_foto_4_url' => $this->url($this->instagram_foto_4),
+            'instagram_foto_5_url' => $this->url($this->instagram_foto_5),
             'sobre_titulo' => $this->sobre_titulo,
             'sobre_descricao' => $this->sobre_descricao,
             'sobre_h1' => $this->sobre_h1,
@@ -32,6 +41,9 @@ class TextoSiteResource extends JsonResource
 
     private function url(?string $caminho): ?string
     {
+        // O placeholder do seeder conta como sem foto: site e painel mostram a imagem do design.
+        $caminho = app(ImagemService::class)->semPlaceholder($caminho);
+
         return $caminho ? Storage::disk('public')->url($caminho) : null;
     }
 }
