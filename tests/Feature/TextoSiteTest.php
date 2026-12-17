@@ -1,0 +1,84 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\TextoSite;
+use App\Models\User;
+use Database\Seeders\DatabaseSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Laravel\Sanctum\Sanctum;
+use Tests\TestCase;
+
+class TextoSiteTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Storage::fake('public');
+        $this->seed(DatabaseSeeder::class);
+    }
+
+    private function envio(array $trocas = []): array
+    {
+        $atual = $this->getJson('/api/v1/textos')->json('data');
+
+        return [...collect($atual)->except(['hero_foto_url', 'quem_somos_foto_url'])->all(), ...$trocas];
+    }
+
+    public function test_site_le_os_textos_sem_login(): void
+    {
+        $this->getJson('/api/v1/textos')
+            ->assertOk()
+            ->assertJsonPath('data.sobre_titulo', 'Sobre a Clínica Arte Estética')
+            ->assertJsonCount(8, 'data.o_que_fazemos')
+            ->assertJsonCount(4, 'data.passos');
+    }
+
+    public function test_textos_do_painel_exigem_login(): void
+    {
+        $this->getJson('/api/v1/admin/textos')->assertUnauthorized();
+        $this->putJson('/api/v1/admin/textos', [])->assertUnauthorized();
+    }
+
+    public function test_admin_muda_textos_e_listas_e_o_site_ja_ve(): void
+    {
+        $envio = $this->envio([
+            'hero_titulo' => 'Título novo',
+            'o_que_fazemos' => [['titulo' => 'Só um', 'texto' => 'Descrição.', 'extra' => 'ignorado']],
+        ]);
+        Sanctum::actingAs(User::factory()->create());
+
+        $this->putJson('/api/v1/admin/textos', $envio)->assertOk();
+
+        $this->getJson('/api/v1/textos')
+            ->assertJsonPath('data.hero_titulo', 'Título novo')
+            ->assertJsonPath('data.o_que_fazemos', [['titulo' => 'Só um', 'texto' => 'Descrição.']]);
+    }
+
+    public function test_admin_troca_a_foto_e_a_antiga_e_apagada(): void
+    {
+        $envio = $this->envio(['hero_foto' => UploadedFile::fake()->image('nova.jpg', 1200, 800), '_method' => 'PUT']);
+        $antiga = TextoSite::query()->value('hero_foto');
+        Sanctum::actingAs(User::factory()->create());
+
+        $this->post('/api/v1/admin/textos', $envio, ['Accept' => 'application/json'])->assertOk();
+
+        $nova = TextoSite::query()->value('hero_foto');
+        $this->assertNotSame($antiga, $nova);
+        Storage::disk('public')->assertExists($nova);
+        Storage::disk('public')->assertMissing($antiga);
+    }
+
+    public function test_passo_a_passo_aceita_no_maximo_quatro(): void
+    {
+        $envio = $this->envio(['passos' => array_fill(0, 5, ['titulo' => 'Passo', 'texto' => 'Texto.'])]);
+        Sanctum::actingAs(User::factory()->create());
+
+        $this->putJson('/api/v1/admin/textos', $envio)->assertJsonValidationErrors('passos');
+    }
+}
