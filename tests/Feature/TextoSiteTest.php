@@ -74,6 +74,21 @@ class TextoSiteTest extends TestCase
         Storage::disk('public')->assertMissing($antiga);
     }
 
+    public function test_html_dos_textos_e_limpo_e_titulo_fica_sem_paragrafo(): void
+    {
+        $envio = $this->envio([
+            'sobre_h1' => '<p>Arte <em>e cuidado</em></p><script>alert(1)</script>',
+            'quem_somos' => '<p onclick="x()">Texto <strong>forte</strong></p><iframe src="https://exemplo.com"></iframe>',
+        ]);
+        Sanctum::actingAs(User::factory()->create());
+
+        $this->putJson('/api/v1/admin/textos', $envio)->assertOk();
+
+        $this->getJson('/api/v1/textos')
+            ->assertJsonPath('data.sobre_h1', 'Arte <em>e cuidado</em>')
+            ->assertJsonPath('data.quem_somos', '<p>Texto <strong>forte</strong></p>');
+    }
+
     public function test_passo_a_passo_aceita_no_maximo_quatro(): void
     {
         $envio = $this->envio(['passos' => array_fill(0, 5, ['titulo' => 'Passo', 'texto' => 'Texto.'])]);

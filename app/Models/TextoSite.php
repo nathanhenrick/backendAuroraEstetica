@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 /** Um registro só: os textos e fotos das páginas que o painel pode mudar. */
 #[Fillable([
     'hero_titulo', 'hero_texto', 'hero_foto', 'sobre_titulo', 'sobre_descricao',
+    'sobre_h1', 'sobre_historia_titulo', 'sobre_historia_texto', 'sobre_atende_titulo', 'sobre_atende_nome',
     'quem_somos', 'quem_somos_foto', 'quem_somos_foto_alt', 'o_que_fazemos', 'passos', 'procedimentos_scroll',
 ])]
 class TextoSite extends Model
