@@ -25,7 +25,7 @@ class EmpresaSeeder extends Seeder
             'cidade' => 'Umuarama',
             'estado' => 'PR',
             'cep' => '',
-            'horario_atendimento' => "Segunda a sexta: 08:00 às 22:00\nSábado: 08:00 às 18:00\nDomingo: fechado",
+            'horario_atendimento' => "Segunda-feira: 08:00 às 18:00\nTerça a sexta: 08:00 às 19:00\nSábado: 08:00 às 14:00\nDomingo: fechado",
             'maps_url' => null,
             'produtos_orcamento' => [
                 'Harmonização facial', 'Preenchimento', 'Rinomodelação', 'Botox',
