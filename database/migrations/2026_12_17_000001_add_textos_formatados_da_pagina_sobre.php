@@ -29,10 +29,10 @@ return new class extends Migration
                 'sobre_descricao' => $paragrafos($linha->sobre_descricao),
                 'quem_somos' => $paragrafos($linha->quem_somos),
                 'sobre_h1' => 'Naturalidade <em>e Segurança</em>',
-                'sobre_historia_titulo' => 'Uma história de <em>mais de 15 anos</em>',
-                'sobre_historia_texto' => '<p>A Clínica Arte Estética atende em Umuarama, na Zona IV, com harmonização facial e procedimentos estéticos. São mais de 15 anos de trabalho, com naturalidade e segurança em cada detalhe.</p>',
+                'sobre_historia_titulo' => 'Uma história de <em>7 anos</em>',
+                'sobre_historia_texto' => '<p>A Clínica Aurora Estética atende em Pérola, no Centro, com harmonização facial e procedimentos estéticos. São 7 anos de trabalho, com naturalidade e segurança em cada detalhe.</p>',
                 'sobre_atende_titulo' => 'Quem <em>atende</em>',
-                'sobre_atende_nome' => 'Dra. Artemizia',
+                'sobre_atende_nome' => 'Dra. Marina',
             ]);
         }
     }

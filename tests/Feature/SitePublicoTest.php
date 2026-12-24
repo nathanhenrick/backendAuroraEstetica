@@ -29,7 +29,7 @@ class SitePublicoTest extends TestCase
     {
         $this->getJson('/api/v1/empresa')
             ->assertOk()
-            ->assertJsonPath('data.cidade', 'Umuarama')
+            ->assertJsonPath('data.cidade', 'Pérola')
             ->assertJsonCount(8, 'data.produtos_orcamento');
     }
 

@@ -15,17 +15,17 @@ class EmpresaSeeder extends Seeder
 
         // Dados ainda não informados pela clínica ficam vazios ou null, para preencher no painel.
         Empresa::create([
-            'nome' => 'Clínica Arte Estética',
+            'nome' => 'Clínica Aurora Estética',
             'telefone' => '',
-            'whatsapp' => '44999313940',
-            'instagram' => 'dra.artemizia__harmonizacao',
-            'endereco' => 'Av. Dr. Luís Teixeira Mendes',
-            'numero' => '6188',
-            'bairro' => 'Zona IV',
-            'cidade' => 'Umuarama',
+            'whatsapp' => '44900000000',
+            'instagram' => 'estetica.aurora.projeto',
+            'endereco' => 'Rua das Flores',
+            'numero' => '123',
+            'bairro' => 'Centro',
+            'cidade' => 'Pérola',
             'estado' => 'PR',
             'cep' => '',
-            'horario_atendimento' => "Segunda-feira: 08:00 às 18:00\nTerça a sexta: 08:00 às 19:00\nSábado: 08:00 às 14:00\nDomingo: fechado",
+            'horario_atendimento' => "Segunda-feira: 09:00 às 18:00\nTerça a sexta: 09:00 às 19:00\nSábado: 09:00 às 13:00\nDomingo: fechado",
             'maps_url' => null,
             'produtos_orcamento' => [
                 'Harmonização facial', 'Preenchimento', 'Rinomodelação', 'Botox',

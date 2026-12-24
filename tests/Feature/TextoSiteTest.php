@@ -34,7 +34,7 @@ class TextoSiteTest extends TestCase
     {
         $this->getJson('/api/v1/textos')
             ->assertOk()
-            ->assertJsonPath('data.sobre_titulo', 'Sobre a Clínica Arte Estética')
+            ->assertJsonPath('data.sobre_titulo', 'Sobre a Clínica Aurora Estética')
             ->assertJsonCount(8, 'data.o_que_fazemos')
             ->assertJsonCount(4, 'data.passos');
     }
