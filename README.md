@@ -1,6 +1,6 @@
-# Clínica Arte Estética — API
+# Aurora Estética — API
 
-API REST do site e do painel da clínica (`../arteEstetica`). Laravel 13, Sanctum, rotas em `/api/v1`.
+API REST do site e do painel da clínica (`../auroraEstetica`). Laravel 13, Sanctum, rotas em `/api/v1`.
 
 ## Instalar e rodar
 
